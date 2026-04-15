@@ -1,0 +1,21 @@
+<%- include('./partials/header.ejs') %>
+<main>
+    <section>
+        <h1>Categories</h1>
+        <form action="" method="post">
+            <button type="submit">Add Category</button>
+        </form>
+    </section>
+    <section>
+        <% if (locals.categories) { %>
+            <% categories.map(cat => { %>
+                <a href="/products?category=<%= cat.name %>">
+                    <article>
+                        <%= cat.name %>
+                    </article>
+                </a>
+            <% }) %>
+        <% } %>
+    </section>
+</main>
+<%- include('./partials/footer.ejs') %>

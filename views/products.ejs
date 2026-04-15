@@ -1,0 +1,31 @@
+<%- include('./partials/header.ejs') %>
+<main>
+    <section class="products_header">
+        <h1><%= h1 %></h1>
+        <form action="" method="post">
+            <button type="submit">Add product</button>
+        </form>
+    </section>
+    <section class="products_main">
+        <% if (locals.products) { %>
+            <% products.map(product => { %>
+                <a href="/products/<%= product.id %>">
+                    <article>
+                        <div class="name_price">
+                            <h2><%= product.pname %></h2>
+                            <strong>
+                                <span> $
+                                    <%= product.price %>
+                                </span>
+                            </strong>
+                        </div>
+                        <p>Quantity: <%= product.qty %></p>
+                        <p>Category: <%= product.cname %></p>
+                    </article>
+                </a>
+            <% }) %>
+        <% } %>
+    </section>
+
+</main>
+<%- include('./partials/footer.ejs') %>

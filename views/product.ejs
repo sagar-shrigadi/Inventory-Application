@@ -1,0 +1,33 @@
+<%- include('./partials/header.ejs') %>
+<main>
+    <section>
+        <a href="/products">
+            Back to Products
+        </a>
+        <% if (locals.prod) { %>
+            <article>
+                <div class="name_price">
+                    <h1>
+                        <%= prod[0].pname %>
+                    </h1>
+                    <strong>
+                        <span> $
+                            <%= prod[0].price %>
+                        </span>
+                    </strong>
+                </div>
+                <p>
+                    <%= prod[0].cname %>
+                </p> 
+                <div class="qty_actions">
+                    <span>Quantity: <%= prod[0].qty %></span>
+                    <div class="actions">
+                        <a href="/products/edit/<%= prod[0].id %>">Edit</a>
+                        <a href="/products/delete/<%= prod[0].id %>">Delete</a>
+                    </div>
+                </div>
+            </article>
+        <% } %>
+    </section>
+</main>
+<%- include('./partials/footer.ejs') %>

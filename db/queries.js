@@ -31,9 +31,37 @@ export const getProductsByCategory = async (name) => {
 export const getAllCategories = async () => {
   const { rows } = await pool.query(
     `
-    SELECT name
+    SELECT *
     FROM category
     `,
+  );
+  return rows;
+};
+
+export const insertProduct = async (pname, price, qty, category) => {
+  await pool.query(
+    `INSERT INTO products (name, price, qty, categoryId)
+    VALUES ($1, $2, $3, $4)`,
+    [pname, price, qty, category],
+  );
+};
+
+export const insertCategory = async (cname) => {
+  await pool.query(
+    `INSERT INTO category (name)
+    VALUES ($1)`,
+    [cname],
+  );
+};
+
+export const searchProduct = async (pname) => {
+  const searchParams = `%${pname}%`;
+  const { rows } = await pool.query(
+    `SELECT products.id, products.name AS pname, products.price, products.qty, category.name AS cname
+    FROM products INNER JOIN category 
+    ON products.categoryId = category.id
+    WHERE products.name LIKE $1`,
+    [searchParams],
   );
   return rows;
 };

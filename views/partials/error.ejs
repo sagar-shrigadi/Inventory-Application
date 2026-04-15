@@ -1,0 +1,9 @@
+<% if (locals.errors) { %>
+    <section>
+        <ul>
+            <% errors.map(err => { %>
+                <li><%= err.msg %></li>
+            <% }) %>
+        </ul>
+    </section>
+<% } %>

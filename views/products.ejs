@@ -2,28 +2,30 @@
 <main>
     <section class="products_header">
         <h1><%= h1 %></h1>
-        <form action="" method="post">
-            <button type="submit">Add product</button>
-        </form>
+        <a href="/products/new">Add product</a>
     </section>
     <section class="products_main">
         <% if (locals.products) { %>
-            <% products.map(product => { %>
-                <a href="/products/<%= product.id %>">
-                    <article>
-                        <div class="name_price">
-                            <h2><%= product.pname %></h2>
-                            <strong>
-                                <span> $
-                                    <%= product.price %>
-                                </span>
-                            </strong>
-                        </div>
-                        <p>Quantity: <%= product.qty %></p>
-                        <p>Category: <%= product.cname %></p>
-                    </article>
-                </a>
-            <% }) %>
+            <% if (products.length > 0) { %>
+                <% products.map(product => { %>
+                    <a href="/products/<%= product.id %>">
+                        <article>
+                            <div class="name_price">
+                                <h2><%= product.pname %></h2>
+                                <strong>
+                                    <span> $
+                                        <%= product.price %>
+                                    </span>
+                                </strong>
+                            </div>
+                            <p>Quantity: <%= product.qty %></p>
+                            <p>Category: <%= product.cname %></p>
+                        </article>
+                    </a>
+                <% }) %>
+            <% } else { %>
+                <h2>No Products Found!</h2>
+            <% } %>
         <% } %>
     </section>
 

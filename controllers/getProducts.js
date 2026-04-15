@@ -1,7 +1,11 @@
+import { body, matchedData, validationResult } from "express-validator";
 import {
+  getAllCategories,
   getAllProducts,
   getProductById,
   getProductsByCategory,
+  insertProduct,
+  searchProduct,
 } from "../db/queries.js";
 
 export const getProducts = async (req, res) => {
@@ -29,9 +33,70 @@ export const getSelectProduct = async (req, res) => {
   const { id } = req.params;
 
   const product = await getProductById(Number(id));
-  console.log(product);
+  // console.log(product);
   res.render("product", {
     title: "Inventory Application",
     prod: product,
+  });
+};
+
+export const emptyErr = `Must not be empty!`;
+export const alphaErr = `Must only contain alphabet characters.`;
+const lengthErr = `Must be within 1 to 16 characters.`;
+const gtFloat = `Must be above $ 0.01.`;
+const qtyErr = `Must be an int with minimum quantity of 1.`;
+const validateAddProductInfo = [
+  body("pname")
+    .trim()
+    .notEmpty()
+    .withMessage(`Product Name ${emptyErr}`)
+    .isAlpha()
+    .withMessage(`Product Name ${alphaErr}`)
+    .isLength({ min: 1, max: 16 })
+    .withMessage(`Product Name ${lengthErr}`),
+  body("price")
+    .trim()
+    .notEmpty()
+    .withMessage(`Price ${emptyErr}`)
+    .isFloat({ min: 0.01 })
+    .withMessage(`Price ${gtFloat}`),
+  body("qty")
+    .trim()
+    .notEmpty()
+    .withMessage(`Quantity ${emptyErr}`)
+    .isInt({ min: 1 })
+    .withMessage(`Quantity ${qtyErr}`),
+];
+
+export const addNewProduct = [
+  validateAddProductInfo,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const categories = await getAllCategories();
+      return res.status(400).render("newProductForm", {
+        title: "Inventory Application",
+        errors: errors.array(),
+        categories,
+      });
+    }
+    const { pname, price, qty } = matchedData(req);
+    const { category } = req.body;
+    // console.log(category);
+
+    await insertProduct(pname, price, qty, Number(category));
+    res.redirect("/products");
+  },
+];
+
+export const getSearchedProduct = async (req, res) => {
+  const { pname } = req.query;
+  // console.log(pname);
+  const productsSearched = await searchProduct(pname);
+  // console.log(productsSearched);
+  res.render("products", {
+    title: "Inventory Application",
+    h1: "Searched Products",
+    products: productsSearched,
   });
 };

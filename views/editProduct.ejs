@@ -1,0 +1,38 @@
+<%- include('./partials/header.ejs') %>
+<main>
+    <section>
+        <a href="/products">
+            Back to Products
+        </a>
+        <h1><%= h1 %></h1>
+        <%- include('./partials/error.ejs') %>
+        <form action="/products/edit/<%= prod[0].id %>" method="post">
+            <div>
+                <label for="pname">Name: </label>
+                <input type="text" name="pname" id="pname" value="<%= prod[0].pname %>" required>
+            </div>
+            <div>
+                <label for="price">Price: </label>
+                <input type="tel" name="price" id="price" value="<%= prod[0].price %>" required>
+            </div>
+            <div>
+                <label for="qty">Quantity: </label>
+                <input type="tel" name="qty" id="qty" value="<%= prod[0].qty %>" required>
+            </div>
+            <div>
+                <label for="category">Category: </label>
+                <select name="category" id="category" required>
+                    <option value="">--Please Choose a Category--</option>
+                    <% if (locals.categories) { %>
+                        <% categories.map(cat => { %>
+                            <option value="<%= cat.id %>"><%= cat.name %></option>
+                        <% }) %>
+                    <% } %>
+                </select>
+            </div>
+            <button type="submit">Edit Product</button>
+        </form>
+
+    </section>
+</main>
+<%- include('./partials/footer.ejs') %>

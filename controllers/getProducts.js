@@ -6,6 +6,7 @@ import {
   getProductsByCategory,
   insertProduct,
   searchProduct,
+  updateProduct,
 } from "../db/queries.js";
 
 export const getProducts = async (req, res) => {
@@ -100,3 +101,46 @@ export const getSearchedProduct = async (req, res) => {
     products: productsSearched,
   });
 };
+
+export const showEditProductForm = async (req, res) => {
+  const { id } = req.params;
+
+  const productToEdit = await getProductById(Number(id));
+  console.log(productToEdit);
+  const categories = await getAllCategories();
+  console.log(categories);
+
+  res.render("editProduct", {
+    title: "Inventory Application",
+    h1: "Edit Product",
+    prod: productToEdit,
+    categories,
+  });
+};
+
+export const editSelectedProduct = [
+  validateAddProductInfo,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const { id } = req.params;
+
+      const prod = await getProductById(Number(id));
+      const categories = await getAllCategories();
+
+      res.status(400).render("editProduct", {
+        title: "Inventory Application",
+        h1: "Edit Product",
+        errors: errors.array(),
+        prod,
+        categories,
+      });
+    }
+    const { pname, price, qty } = matchedData(req);
+    const { category } = req.body;
+    const { id } = req.params;
+
+    await updateProduct(Number(id), pname, price, qty, Number(category));
+    res.redirect(`/products/${id}`);
+  },
+];

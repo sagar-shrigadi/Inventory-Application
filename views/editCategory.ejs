@@ -1,0 +1,16 @@
+<%- include('./partials/header.ejs') %>
+<main>
+    <section>
+        <h1><%= h1 %></h1>
+        <%- include('./partials/error.ejs') %>
+        <form action="/category/edit/<%= cat[0].id %>" method="post">
+            <div>
+                <label for="cname">Category: </label>
+                <input type="text" name="cname" id="cname" value="<%= cat[0].name %>" required>
+
+                <button type="submit">Edit Category</button>
+            </div>
+        </form>
+    </section>
+</main>
+<%- include('./partials/footer.ejs') %>

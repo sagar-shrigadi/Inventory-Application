@@ -1,5 +1,10 @@
 import { body, matchedData, validationResult } from "express-validator";
-import { getAllCategories, insertCategory } from "../db/queries.js";
+import {
+  getAllCategories,
+  getCategoryById,
+  insertCategory,
+  updateCategory,
+} from "../db/queries.js";
 import { alphaErr, emptyErr } from "./getProducts.js";
 
 export const getCategory = async (req, res) => {
@@ -33,6 +38,39 @@ export const addNewCategory = [
     }
     const { cname } = matchedData(req);
     await insertCategory(cname);
+    res.redirect("/category");
+  },
+];
+
+export const showEditCategoryForm = async (req, res) => {
+  const { id } = req.params;
+  const categoryToEdit = await getCategoryById(Number(id));
+  console.log(categoryToEdit);
+
+  res.render("editCategory", {
+    title: "Inventory Application",
+    h1: "Edit Category",
+    cat: categoryToEdit,
+  });
+};
+
+export const editSelectedCategory = [
+  validateAddCategoryInfo,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const { id } = req.params;
+      const categoryToEdit = await getCategoryById(Number(id));
+      res.status(400).render("editCategory", {
+        title: "Inventory Application",
+        h1: "Edit Category",
+        errors: errors.array(),
+        cat: categoryToEdit,
+      });
+    }
+    const { cname } = matchedData(req);
+    const { id } = req.params;
+    await updateCategory(Number(id), cname);
     res.redirect("/category");
   },
 ];

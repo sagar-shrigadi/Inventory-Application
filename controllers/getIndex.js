@@ -3,6 +3,6 @@ export const getIndex = async (req, res) => {
     title: "Inventory Application",
     h1: "Grocery Inventory",
     infoText:
-      "Add, View, delete, update any products or catagories to your Inventory!",
+      "Add, View, delete, update any products or categories to your Inventory!",
   });
 };

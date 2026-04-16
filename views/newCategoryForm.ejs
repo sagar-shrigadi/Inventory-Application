@@ -1,17 +1,15 @@
 <%- include('./partials/header.ejs') %>
 <main>
-    <section>
-        <h1>
-            <%= h1 %>
-        </h1>
+    <section class="form">
+        <h1><%= h1 %></h1>
         <%- include('./partials/error.ejs') %>
         <form action="/category/new" method="post">
             <div>
-                <label for="cname">Category: </label>
+                <label for="cname">Category : </label>
                 <input type="text" name="cname" id="cname" required>
-
-                <button type="submit">Add Category</button>
             </div>
+            
+            <button type="submit" class="link_button">Add Category</button>
         </form>
     </section>
 </main>

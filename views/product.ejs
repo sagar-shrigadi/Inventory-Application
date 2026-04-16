@@ -1,7 +1,7 @@
 <%- include('./partials/header.ejs') %>
 <main>
-    <section>
-        <a href="/products">
+    <section class="selectedProduct">
+        <a href="/products" class="link_button">
             Back to Products
         </a>
         <% if (locals.prod) { %>
@@ -17,15 +17,18 @@
                     </strong>
                 </div>
                 <p>
-                    <%= prod[0].cname %>
+                    Category : <%= prod[0].cname %>
                 </p> 
                 <div class="qty_actions">
-                    <span>Quantity: <%= prod[0].qty %></span>
+                    <span>Quantity : <%= prod[0].qty %></span>
                     <div class="actions">
-                        <a href="/products/edit/<%= prod[0].id %>">Edit</a>
+                        <a href="/products/edit/<%= prod[0].id %>" class="link_button">Edit</a>
 
-                        <form action="/products/delete/<%= prod[0].id %>" method="post">
-                            <button type="submit" onclick="return confirm(`Are you sure you want to delete this product?`);">Delete</button>
+                        <form action="/products/delete/<%= prod[0].id %>" method="post" class="link_button">
+                            <button type="submit"
+                                onclick="return confirm(`Are you sure you want to delete this product?`);">
+                                Delete
+                            </button>
                         </form>
                     </div>
                 </div>

@@ -49,7 +49,7 @@ export const showEditCategoryForm = async (req, res) => {
   const categoryToEdit = await getCategoryById(Number(id));
   // console.log(categoryToEdit);
 
-  res.render("editCategory", {
+  res.render("editCategoryForm", {
     title: "Inventory Application",
     h1: "Edit Category",
     cat: categoryToEdit,
@@ -63,7 +63,7 @@ export const editSelectedCategory = [
     if (!errors.isEmpty()) {
       const { id } = req.params;
       const categoryToEdit = await getCategoryById(Number(id));
-      res.status(400).render("editCategory", {
+      res.status(400).render("editCategoryForm", {
         title: "Inventory Application",
         h1: "Edit Category",
         errors: errors.array(),

@@ -1,25 +1,44 @@
 <%- include('./partials/header.ejs') %>
 <main>
-    <section>
-        <h1>Categories</h1>
-        <a href="/category/new">Add Category</a>
-    </section>
-    <section>
-        <p><strong>Note: </strong>Category <span style="font-family: monospace;">Unassigned</span> cannot be edited nor deleted!</p>
+    <section class="category">
+        <div class="category_header">
+            <div class="top">
+                <h1>Categories</h1>
+                <a href="/category/new" class="link_button" >Add Category</a>
+            </div>
+            <p><strong>Note: </strong>Category <span>Unassigned</span> cannot be edited nor deleted!</p>
+        </div>
         <% if (locals.categories) { %>
-            <% categories.map(cat => { %>
-                <a href="/products?category=<%= cat.name %>">
+            <section class="main">
+                <% categories.map(cat => { %>
                     <article>
-                        <%= cat.name %>
+                        <div class="category_name">
+                            <a href="/products?category=<%= cat.name %>">
+                                <h2><%= cat.name %></h2>
+                            </a>
+                        </div>
+                        <% if (cat.name !== 'Unassigned') { %>
+                            <a href="/category/edit/<%= cat.id %>" class="edit link_button">Edit</a>
+                            <form action="/category/delete/<%= cat.id %>" method="post">
+                                <button type="submit" 
+                                    onclick="return confirm(`Are you sure you want to delete category <%= cat.name %>?\n(Note: all products belonging to this category will be updated to category 'unassigned'!)`)">
+                                    <svg 
+                                      xmlns="http://www.w3.org/2000/svg"  
+                                      viewBox="0 0 24 24" 
+                                      fill="none" 
+                                      stroke="currentColor" 
+                                      stroke-width="2" 
+                                      stroke-linecap="round" 
+                                      stroke-linejoin="round" 
+                                    >
+                                        <circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        <% } %>
                     </article>
-                </a>
-                <% if (cat.name !== 'Unassigned') { %>
-                    <a href="/category/edit/<%= cat.id %>" >Edit</a>
-                    <form action="/category/delete/<%= cat.id %>" method="post">
-                        <button type="submit" onclick="return confirm(`Are you sure you want to delete category <%= cat.name %>?\n(Note: all products belonging to this category will be updated to category 'unassigned'!)`)">Delete</button>
-                    </form>
-                <% } %>
-            <% }) %>
+                <% }) %>
+            </section>
         <% } %>
     </section>
 </main>

@@ -1,23 +1,15 @@
 <%- include('./partials/header.ejs') %>
 <main>
-    <section>
+    <section class="form">
         <h1><%= h1 %></h1>
         <%- include('./partials/error.ejs') %>
         <form action="/products/new" method="post">
             <div>
-                <label for="pname">Name: </label>
+                <label for="pname">Name : </label>
                 <input type="text" name="pname" id="pname" required>
             </div>
             <div>
-                <label for="price">Price: </label>
-                <input type="tel" name="price" id="price" required>
-            </div>
-            <div>
-                <label for="qty">Quantity: </label>
-                <input type="tel" name="qty" id="qty" required>
-            </div>
-            <div>
-                <label for="category">Category: </label>
+                <label for="category">Category : </label>
                 <select name="category" id="category" required>
                     <option value="">--Please Choose a Category--</option>
                     <% if (locals.categories) { %>
@@ -27,7 +19,16 @@
                     <% } %>
                 </select>
             </div>
-            <button type="submit">Add Product</button>
+            <div>
+                <label for="price">Price : </label>
+                <input type="tel" name="price" id="price" required>
+            </div>
+            <div>
+                <label for="qty">Quantity : </label>
+                <input type="tel" name="qty" id="qty" required>
+            </div>
+          
+            <button type="submit" class="link_button">Add Product</button>
         </form>
     </section>
 </main>

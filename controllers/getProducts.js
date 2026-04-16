@@ -18,7 +18,7 @@ export const getProducts = async (req, res) => {
     // console.log(products);
     res.render("products", {
       title: "Inventory Application",
-      h1: `Products From Category ${category} `,
+      h1: `${category} Products`,
       products,
     });
   } else {
@@ -112,7 +112,7 @@ export const showEditProductForm = async (req, res) => {
   const categories = await getAllCategories();
   // console.log(categories);
 
-  res.render("editProduct", {
+  res.render("editProductForm", {
     title: "Inventory Application",
     h1: "Edit Product",
     prod: productToEdit,
@@ -130,7 +130,7 @@ export const editSelectedProduct = [
       const prod = await getProductById(Number(id));
       const categories = await getAllCategories();
 
-      res.status(400).render("editProduct", {
+      res.status(400).render("editProductForm", {
         title: "Inventory Application",
         h1: "Edit Product",
         errors: errors.array(),

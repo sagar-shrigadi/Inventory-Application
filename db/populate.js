@@ -17,12 +17,13 @@ categoryId INTEGER NOT NULL REFERENCES category(id)
 
 INSERT INTO category (name)
 VALUES 
-  ('Bakery'),
-  ('Beverages'),
-  ('Dairy'),
-  ('Fruit'),
-  ('Snacks'),
-  ('Vegetable');
+('Bakery'),
+('Beverages'),
+('Dairy'),
+('Fruit'),
+('Snacks'),
+('Vegetable'),
+('Unassigned');
 
 INSERT INTO products (name, price, qty, categoryId)
 VALUES 

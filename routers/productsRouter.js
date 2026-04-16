@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   addNewProduct,
+  deleteSelectProduct,
   editSelectedProduct,
   getProducts,
   getSearchedProduct,
@@ -11,6 +12,7 @@ import { addNewProdForm } from "../controllers/addNewProduct.js";
 
 export const productsRouter = Router({ mergeParams: true });
 
+productsRouter.post("/delete/:id", deleteSelectProduct);
 productsRouter.get("/edit/:id", showEditProductForm);
 productsRouter.post("/edit/:id", editSelectedProduct);
 productsRouter.get("/search", getSearchedProduct);

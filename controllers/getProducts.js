@@ -1,5 +1,6 @@
 import { body, matchedData, validationResult } from "express-validator";
 import {
+  deleteProductById,
   getAllCategories,
   getAllProducts,
   getProductById,
@@ -8,6 +9,7 @@ import {
   searchProduct,
   updateProduct,
 } from "../db/queries.js";
+import { pool } from "../db/pool.js";
 
 export const getProducts = async (req, res) => {
   if (req.query.category) {
@@ -106,9 +108,9 @@ export const showEditProductForm = async (req, res) => {
   const { id } = req.params;
 
   const productToEdit = await getProductById(Number(id));
-  console.log(productToEdit);
+  // console.log(productToEdit);
   const categories = await getAllCategories();
-  console.log(categories);
+  // console.log(categories);
 
   res.render("editProduct", {
     title: "Inventory Application",
@@ -144,3 +146,9 @@ export const editSelectedProduct = [
     res.redirect(`/products/${id}`);
   },
 ];
+
+export const deleteSelectProduct = async (req, res) => {
+  const { id } = req.params;
+  await deleteProductById(Number(id));
+  res.redirect("/products");
+};

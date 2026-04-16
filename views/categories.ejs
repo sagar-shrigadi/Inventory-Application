@@ -5,6 +5,7 @@
         <a href="/category/new">Add Category</a>
     </section>
     <section>
+        <p><strong>Note: </strong>Category <span style="font-family: monospace;">Unassigned</span> cannot be edited nor deleted!</p>
         <% if (locals.categories) { %>
             <% categories.map(cat => { %>
                 <a href="/products?category=<%= cat.name %>">
@@ -12,7 +13,12 @@
                         <%= cat.name %>
                     </article>
                 </a>
-                <a href="/category/edit/<%= cat.id %>" >Edit</a>
+                <% if (cat.name !== 'Unassigned') { %>
+                    <a href="/category/edit/<%= cat.id %>" >Edit</a>
+                    <form action="/category/delete/<%= cat.id %>" method="post">
+                        <button type="submit" onclick="return confirm(`Are you sure you want to delete category <%= cat.name %>?\n(Note: all products belonging to this category will be updated to category 'unassigned'!)`)">Delete</button>
+                    </form>
+                <% } %>
             <% }) %>
         <% } %>
     </section>

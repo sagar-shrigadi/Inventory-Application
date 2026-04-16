@@ -1,9 +1,11 @@
 import { body, matchedData, validationResult } from "express-validator";
 import {
+  deleteCategoryById,
   getAllCategories,
   getCategoryById,
   insertCategory,
   updateCategory,
+  updateProductsToCategoryUnassigned,
 } from "../db/queries.js";
 import { alphaErr, emptyErr } from "./getProducts.js";
 
@@ -45,7 +47,7 @@ export const addNewCategory = [
 export const showEditCategoryForm = async (req, res) => {
   const { id } = req.params;
   const categoryToEdit = await getCategoryById(Number(id));
-  console.log(categoryToEdit);
+  // console.log(categoryToEdit);
 
   res.render("editCategory", {
     title: "Inventory Application",
@@ -74,3 +76,10 @@ export const editSelectedCategory = [
     res.redirect("/category");
   },
 ];
+
+export const deleteCategory = async (req, res) => {
+  const { id } = req.params;
+  await updateProductsToCategoryUnassigned(id);
+  await deleteCategoryById(id);
+  res.redirect("/category");
+};

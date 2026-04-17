@@ -43,11 +43,22 @@ export const getSelectProduct = async (req, res) => {
   });
 };
 
-export const emptyErr = `Must not be empty!`;
-export const alphaErr = `Must only contain alphabet characters.`;
-const lengthErr = `Must be within 1 to 16 characters.`;
-const gtFloat = `Must be above $ 0.01.`;
-const qtyErr = `Must be an int with minimum quantity of 1.`;
+export const addNewProdForm = async (req, res) => {
+  const categories = await getAllCategories();
+
+  res.render("newProductForm", {
+    title: "Inventory Application",
+    h1: "Add New Product",
+    categories,
+  });
+};
+
+export const emptyErr = `must not be empty!`;
+export const alphaErr = `must only contain alphabet characters.`;
+const lengthErr = `must be within 1 to 16 characters.`;
+const gtFloat = `must be above $ 0.01.`;
+const qtyErr = `must be an integer with minimum quantity of 1.`;
+
 const validateAddProductInfo = [
   body("pname")
     .trim()
@@ -79,6 +90,7 @@ export const addNewProduct = [
       const categories = await getAllCategories();
       return res.status(400).render("newProductForm", {
         title: "Inventory Application",
+        h1: "Add New Product",
         errors: errors.array(),
         categories,
       });

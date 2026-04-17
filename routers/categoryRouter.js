@@ -1,12 +1,12 @@
 import { Router } from "express";
 import {
   addNewCategory,
+  addNewCategoryForm,
   deleteCategory,
   editSelectedCategory,
   getCategory,
   showEditCategoryForm,
 } from "../controllers/getCategory.js";
-import { addNewCategoryForm } from "../controllers/addNewCategory.js";
 
 export const categoryRouter = Router({ mergeParams: true });
 

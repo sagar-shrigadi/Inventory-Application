@@ -8,6 +8,7 @@
   --link-clr-transition: color 100ms ease-out;
   --sub-head-clr: oklch(from black 35% c h);
   --card-clr: oklch(from white 95% c h);
+  --form-err-clr: oklch(55% 0.22 27);
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
@@ -25,6 +26,7 @@
     --link-clr-hover: oklch(55.4% 0.046 257.417);
     --sub-head-clr: oklch(86.9% 0.022 252.894);
     --card-clr: oklch(20.8% 0.042 265.755);
+    --form-err-clr: oklch(70% 0.16 25);
   }
 }
 body {
@@ -361,5 +363,14 @@ select {
       padding: 0.75rem 1.75rem;
       border-radius: 0.75rem;
     }
+  }
+}
+.form_error {
+  color: var(--form-err-clr);
+  ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
   }
 }

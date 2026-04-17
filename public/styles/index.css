@@ -95,7 +95,7 @@ header {
     }
   }
 }
-main {
+main:not([class]) {
   display: grid;
   place-items: center;
   gap: 1.5rem;
@@ -116,6 +116,10 @@ footer {
 }
 .link_button:hover {
   background-color: var(--btn-bg-hover);
+}
+.link_button.pageNav {
+  padding: 1rem 2.5rem;
+  border-radius: 100dvw;
 }
 input,
 button,
@@ -152,11 +156,6 @@ select {
     justify-content: center;
     gap: 5rem;
     margin-top: 4rem;
-
-    .link_button {
-      padding: 1rem 2.5rem;
-      border-radius: 100dvw;
-    }
   }
 }
 
@@ -372,5 +371,36 @@ select {
     flex-direction: column;
     justify-content: center;
     gap: 0.5rem;
+  }
+}
+.errorPage {
+  > section {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #c8273e;
+    color: black;
+
+    h1 {
+      font-size: 192px;
+      font-family: inherit;
+      color: inherit;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 3rem;
+      margin-block: 0.5rem;
+    }
+    p {
+      font-size: 2rem;
+      max-width: 35ch;
+      text-align: center;
+      margin-block: 0.5rem 1rem;
+    }
+    .link_button.pageNav {
+      color: var(--text);
+    }
   }
 }
